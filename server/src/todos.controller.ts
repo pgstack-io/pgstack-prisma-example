@@ -1,15 +1,15 @@
 import { Request, Response } from "express";
 
 import { prisma } from "./prisma";
-// import { bemiPrisma } from "./bemiPrisma";
+// import { pgStackPrisma } from "./pgstackPrisma";
 
 export const todos = async (_req: Request, res: Response): Promise<void> => {
-  // const result = await bemiPrisma.change.findMany({
+  // const result = await pgStackPrisma.change.findMany({
   //   where: { table: "todo", context: { path: ['userId'], equals: 1 } },
   //   orderBy: { committedAt: "desc" },
   //   take: 1,
   // });
-  // const result = await bemiPrisma.$queryRaw`
+  // const result = await pgStackPrisma.$queryRaw`
   //   SELECT * FROM "changes"
   //   WHERE "table" = 'todo' AND "context" @> '{"userId": 1}'
   //   ORDER BY "committed_at" DESC

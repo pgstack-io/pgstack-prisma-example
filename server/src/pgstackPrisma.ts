@@ -1,6 +1,6 @@
-import { PrismaClient } from '../prisma/generated/bemi'
+import { PrismaClient } from '../prisma/generated/pgstack'
 
-export const bemiPrisma = new PrismaClient({
+export const pgStackPrisma = new PrismaClient({
   log: [
     { emit: "stdout", level: "query" },
     { emit: "stdout", level: "error" },

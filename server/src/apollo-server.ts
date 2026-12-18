@@ -1,5 +1,5 @@
 import { ApolloServer } from '@apollo/server';
-import { BemiApolloServerPlugin } from '@bemi-db/prisma';
+import { PgStackApolloServerPlugin } from '@pgstack-io/prisma';
 
 import { prisma } from "./prisma";
 
@@ -56,7 +56,7 @@ export const apolloServer = new ApolloServer({
   typeDefs,
   resolvers,
   plugins: [
-    BemiApolloServerPlugin(({ request, contextValue }: any) => ({
+    PgStackApolloServerPlugin(({ request, contextValue }: any) => ({
       userId: contextValue.userId,
       operationName: request.operationName,
       variables: request.variables,

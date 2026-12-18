@@ -1,11 +1,11 @@
 datasource db {
   provider = "postgresql"
-  url      =  env("DESTINATION_DB_URI")
+  url      =  env("PGSTACK_DB_URI")
 }
 
 generator client {
   provider = "prisma-client-js"
-  output   = "./generated/bemi"
+  output   = "./generated/pgstack"
 }
 
 model Change {

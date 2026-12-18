@@ -8,7 +8,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      =  env("SOURCE_DB_URI")
+  url      =  env("POSTGRES_DB_URI")
 }
 
 model Todo {

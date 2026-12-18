@@ -1,13 +1,13 @@
 import cors from "cors";
 import express, { Request } from "express";
-import { bemiMiddleware } from "@bemi-db/prisma";
-import { expressMiddleware } from '@apollo/server/express4';
+import { pgStackMiddleware } from "@pgstack-io/prisma";
+import { expressMiddleware } from '@as-integrations/express4';
 
 import { apolloServer } from "./apollo-server";
 import { todosRouter } from "./todos.router";
 
 const main = async (): Promise<void> => {
-  // console.log(await bemiPrisma.change.findMany())
+  // console.log(await pgStackPrisma.change.findMany())
 
   const app = express();
   const port = 4001;
@@ -16,7 +16,7 @@ const main = async (): Promise<void> => {
   app.use(cors());
 
   app.use(
-    bemiMiddleware((req: Request) => ({
+    pgStackMiddleware((req: Request) => ({
       apiEndpoint: req.url,
       userId: (req as any).user?.id || 1,
       params: req.body,
